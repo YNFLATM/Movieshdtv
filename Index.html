@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💘</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(135deg, #ff5f9e, #ff9a9e);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 420px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 25px 20px 35px;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        backdrop-filter: blur(6px);
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 6vw, 2.5rem);
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+        margin-bottom: 15px;
+    }
+
+    .burger {
+        width: 100%;
+        max-width: 260px;
+        border-radius: 20px;
+        margin: 15px auto 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+        display: block;
+    }
+
+    .buttons {
+        margin-top: 25px;
+        position: relative;
+        height: 120px;
+    }
+
+    button {
+        font-size: clamp(1rem, 4.5vw, 1.2rem);
+        padding: 14px 26px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        position: absolute;
+        transition: transform 0.15s ease;
+        touch-action: manipulation;
+    }
+
+    #yesBtn {
+        background: #ff2f6d;
+        color: white;
+        left: 10%;
+        bottom: 0;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    #yesBtn:active {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: white;
+        color: #ff2f6d;
+        right: 10%;
+        bottom: 0;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 50px;
+        height: 65px;
+        border-radius: 50% 50% 45% 45%;
+        animation: floatUp linear infinite;
+        opacity: 0.85;
+        z-index: 0;
+    }
+
+    .balloon::after {
+        content: "";
+        position: absolute;
+        width: 2px;
+        height: 35px;
+        background: white;
+        top: 65px;
+        left: 50%;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); }
+        to { transform: translateY(-120vh); }
+    }
+</style>
+</head>
+<body>
+
+<script>
+    /* Balloons */
+    for (let i = 0; i < 12; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.animationDuration = 6 + Math.random() * 6 + "s";
+        b.style.background = ["#ff5f9e", "#ff2f6d", "#ffc1d9"][Math.floor(Math.random()*3)];
+        document.body.appendChild(b);
+    }
+</script>
+
+<div class="container">
+    <h1>Will you be my Valentine, Ester? 💘</h1>
+    <p>I’ll buy you Hungry Jack’s ❤️🍔</p>
+
+    <img class="burger"
+         src="https://www.hungryjacks.com.au/Upload/HJ/Media/Menu/product/jacks-fried-chicken-burger.png"
+         alt="Jacks Fried Chicken Burger">
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">YES 💕</button>
+        <button id="noBtn">NO 🙅‍♀️</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNoButton() {
+        const padding = 20;
+        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    function yesClicked() {
+        document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#ff2f6d,#ff9a9e);
+            color:white;
+            font-family:'Comic Sans MS', cursive;
+            text-align:center;
+            padding:20px;">
+            <h1 style="font-size:clamp(2.2rem,8vw,3rem);">YAY!!! 💖🥰</h1>
+            <p style="font-size:clamp(1.2rem,5vw,1.5rem);">
+                Ester said YES 💘
+            </p>
+            <img src="https://www.hungryjacks.com.au/Upload/HJ/Media/Menu/product/jacks-fried-chicken-burger.png"
+                 style="width:80%;max-width:260px;border-radius:20px;
+                 box-shadow:0 15px 30px rgba(0,0,0,0.4);">
+            <p style="margin-top:15px;font-size:clamp(1.1rem,4.5vw,1.3rem);">
+                Hungry Jack’s date locked in 🍔❤️
+            </p>
+        </div>`;
+    }
+</script>
+
+</body>
+</html>
